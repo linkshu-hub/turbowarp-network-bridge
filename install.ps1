@@ -11,6 +11,12 @@ $files=@(
   'turbowarp-net/bridge/network.ps1',
   'turbowarp-net/bridge/guard.ps1',
   'turbowarp-net/bridge/launcher.vbs',
+  'turbowarp-ble/bridge/server.js',
+  'turbowarp-ble/bridge/scan.ps1',
+  'turbowarp-ble/bridge/devices.ps1',
+  'turbowarp-ble/bridge/radio-status.ps1',
+  'turbowarp-ble/bridge/radio-on.ps1',
+  'turbowarp-ble/bridge/radio-off.ps1',
   'auto-connect-bridges.ps1',
   'auto-connect-bridges.vbs'
 )
