@@ -8,7 +8,7 @@ public static class Win32ConsoleAuto {
   [DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 }
-'
+'@
   }
   $h=[Win32ConsoleAuto]::GetConsoleWindow(); if($h -ne [IntPtr]::Zero){[void][Win32ConsoleAuto]::ShowWindow($h,0)}
 } catch {}
