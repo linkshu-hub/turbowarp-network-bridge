@@ -39,7 +39,7 @@
   class NetExtension {
     getInfo(){
       return {
-        id:'windowsnet',name:'网络管理',color1:'#1a8f5a',color2:'#147047',color3:'#0e5235',
+        id:'windowsnet',name:'网络管理 (v2)',color1:'#1a8f5a',color2:'#147047',color3:'#0e5235',
         blocks:[
           {opcode:'bridgeOk',blockType:Scratch.BlockType.BOOLEAN,text:'网络桥已连接?'},
           {opcode:'refresh',blockType:Scratch.BlockType.COMMAND,text:'刷新网络状态'},
@@ -75,8 +75,20 @@
         ]
       };
     }
-    bridgeOk(){return bool(cache.status&&cache.status.ok)}
-    refresh(){return refresh('status').catch(function(){})}
+    bridgeOk(){
+      var now=Date.now();
+      if(cache.__okAt&&(now-cache.__okAt)<1500)return cache.__okVal;
+      return call('status').then(function(d){
+        cache.status=d;cache.__okAt=Date.now();cache.__okVal=bool(d&&d.ok);return cache.__okVal;
+      }).catch(function(e){
+        lastError=(e&&e.message)||String(e);
+        cache.__okAt=Date.now();cache.__okVal=false;return false;
+      });
+    }
+    refresh(){
+      cache.__okAt=0;
+      return refresh('status').then(function(){cache.__okAt=Date.now();cache.__okVal=true;return true}).catch(function(){return false});
+    }
     internetOn(){return bool(val('status','internet.hasInternet',false))}
     gateway(){return str(val('status','internet.gateway',''))}
     dnsOk(){return bool(val('status','internet.dnsWorking',false))}
